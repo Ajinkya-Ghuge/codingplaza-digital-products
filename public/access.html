@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Access Vault — CodingPlaza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="/">
+      <span class="topbar-brand-dot">&lt;/&gt;</span>
+      <span>CodingPlaza</span>
+    </a>
+    <a class="topbar-trust" href="/">← Back to Store</a>
+  </header>
+
+  <main class="page-shell">
+    <!-- Loading state -->
+    <section id="loadingState" class="card-frame">
+      <div class="card-body" style="text-align: center; padding: 56px 24px;">
+        <div class="spinner"></div>
+        <h1 class="overlay-title">Checking your verified access…</h1>
+        <p class="overlay-desc">Securing your resource vault.</p>
+      </div>
+    </section>
+
+    <!-- Unlocked Resource Vault State -->
+    <section id="vaultState" class="card-frame hidden">
+      <div class="vault-hero">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 12 5 5L20 7"/>
+          </svg>
+        </div>
+        <span id="orderModeBadge" class="pill pill--emerald" style="margin-bottom: 10px;">PAYMENT CONFIRMED</span>
+        <h1 class="vault-title">Your Kit Is Unlocked!</h1>
+        <p class="vault-sub">
+          Welcome, <strong id="buyerName">learner</strong>. Download all your CodingPlaza resources below anytime.
+        </p>
+      </div>
+
+      <div class="card-body">
+        <!-- Resources -->
+        <section class="section">
+          <div class="section-eyebrow">Protected Downloads</div>
+          <h2 class="section-heading">Your Course Resources</h2>
+          <p class="section-lead">
+            These files are served privately to your verified order.
+          </p>
+          <div id="resourceList" class="resource-list"></div>
+        </section>
+
+        <!-- Private Bookmarkable Link -->
+        <section class="section">
+          <div class="section-eyebrow">Save This Link</div>
+          <h2 class="section-heading" style="font-size: 17px;">Your Private Access URL</h2>
+          <p class="section-lead" style="font-size: 13px; margin-bottom: 8px;">
+            Bookmark this private link so you can come back and re-download future updates. Do not share it publicly.
+          </p>
+          <div class="copy-link-box">
+            <input id="privateLinkInput" type="text" class="copy-link-input" readonly />
+            <button id="copyLinkBtn" type="button" class="btn btn--secondary" style="padding: 9px 14px; font-size: 12.5px;">
+              Copy
+            </button>
+          </div>
+          <div id="copyFeedback" class="field-hint" style="margin-top: 6px; color: var(--accent-emerald);"></div>
+        </section>
+
+        <!-- Order Receipt -->
+        <section class="section">
+          <div class="section-eyebrow">Receipt</div>
+          <h2 class="section-heading" style="font-size: 17px;">Order Details</h2>
+          <div class="receipt-card">
+            <div class="receipt-row">
+              <span class="receipt-label">Receipt ID</span>
+              <span id="receiptId" class="receipt-value">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Razorpay Order ID</span>
+              <span id="receiptOrderId" class="receipt-value">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Payment ID</span>
+              <span id="receiptPaymentId" class="receipt-value">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Email</span>
+              <span id="receiptEmail" class="receipt-value">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Amount Paid</span>
+              <span id="receiptAmount" class="receipt-value">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Date</span>
+              <span id="receiptDate" class="receipt-value">—</span>
+            </div>
+          </div>
+          <div class="no-print" style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <button id="printReceiptBtn" type="button" class="btn btn--secondary" style="font-size: 13px; padding: 10px 16px;">
+              Print / Save Receipt PDF
+            </button>
+            <a href="https://instagram.com/codingplaza1" target="_blank" rel="noopener noreferrer" class="btn btn--secondary" style="font-size: 13px; padding: 10px 16px;">
+              Need Help? DM @codingplaza1
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Recovery State (when user has no active token or lost their tab) -->
+    <section id="recoveryState" class="card-frame hidden">
+      <div class="hero">
+        <div class="hero-nav" style="margin-bottom: 10px;">
+          <a href="/" class="back-btn" aria-label="Back to home">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </a>
+          <span class="pill pill--white">Order Recovery</span>
+        </div>
+        <h1 class="hero-title" style="font-size: 24px;">Access Your Purchased Kit</h1>
+        <p class="hero-subtitle">
+          Already paid? Enter the email you used at checkout plus your Razorpay Payment ID (<code>pay_...</code>) or Order ID (<code>order_...</code>) to unlock your vault.
+        </p>
+      </div>
+
+      <div id="recoveryAlert" class="mode-banner mode-banner--error hidden" role="alert"></div>
+
+      <form id="recoveryForm" class="pay-form" novalidate>
+        <div class="field">
+          <label for="recoverEmail">Checkout Email</label>
+          <input id="recoverEmail" type="email" class="input" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="recoverRef">Razorpay Payment ID / Order ID / Receipt ID</label>
+          <input id="recoverRef" type="text" class="input" placeholder="pay_XXXX or order_XXXX or CP-XXXX" required />
+          <span class="field-hint">Check your Razorpay payment confirmation email or SMS for this ID.</span>
+        </div>
+        <button id="recoverBtn" type="submit" class="btn btn--primary btn--full">
+          Unlock My Resources
+        </button>
+        <a href="/pay" class="btn btn--secondary btn--full">
+          Haven't purchased yet? Go to Checkout
+        </a>
+      </form>
+
+      <footer class="card-footer">
+        <div>
+          Still can't find your order? DM <strong>@codingplaza1</strong> on Instagram with your payment screenshot.
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="/js/access.js" defer></script>
+</body>
+</html>

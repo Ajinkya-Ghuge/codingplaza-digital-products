@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policies &amp; Support — CodingPlaza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar-brand" href="/">
+      <span class="topbar-brand-dot">&lt;/&gt;</span>
+      <span>CodingPlaza</span>
+    </a>
+    <a class="topbar-trust" href="/">← Back to Store</a>
+  </header>
+
+  <main class="page-shell">
+    <section class="card-frame">
+      <div class="hero" style="padding-bottom: 18px;">
+        <h1 class="hero-title" style="font-size: 24px; margin-bottom: 6px;">Policies &amp; Support</h1>
+        <p class="hero-subtitle">Clear merchant disclosures for CodingPlaza digital products &amp; Razorpay payments.</p>
+      </div>
+
+      <div class="card-body">
+        <div class="policy-tabs" role="tablist">
+          <button type="button" class="policy-tab is-active" data-tab="terms">Terms</button>
+          <button type="button" class="policy-tab" data-tab="privacy">Privacy Policy</button>
+          <button type="button" class="policy-tab" data-tab="refund">Refund Policy</button>
+          <button type="button" class="policy-tab" data-tab="contact">Contact / Support</button>
+        </div>
+
+        <div id="policy-terms" class="policy-body">
+          <h2>Terms &amp; Conditions</h2>
+          <p>These terms govern digital product purchases made on the CodingPlaza storefront (operated by <strong>CodingPlaza</strong>, Instagram <strong>@codingplaza1</strong>).</p>
+          <h3>1. Digital Delivery</h3>
+          <p>Upon verified Razorpay payment confirmation, you receive immediate online access to the purchased digital kit inside your private Access Vault. No physical item is shipped.</p>
+          <h3>2. License &amp; Usage</h3>
+          <p>Your purchase grants a personal, non-transferable license for your individual interview preparation. Redistribution, resale, or public uploading of paid resources is prohibited.</p>
+          <h3>3. Pricing &amp; Taxes</h3>
+          <p>All listed prices are in Indian Rupees (INR), one-time payments, and inclusive of applicable charges unless stated otherwise.</p>
+        </div>
+
+        <div id="policy-privacy" class="policy-body hidden">
+          <h2>Privacy Policy</h2>
+          <p>We collect only the details necessary to deliver your digital purchase and support your order: your name, email address, phone number, and payment reference identifiers.</p>
+          <h3>Payment Security</h3>
+          <p>Card, UPI, and banking credentials are processed exclusively by <strong>Razorpay</strong>. CodingPlaza never receives or stores your card numbers, CVV, UPI PIN, or netbanking passwords.</p>
+          <h3>Data Protection</h3>
+          <p>We do not sell your personal information to third parties. Order data is used solely for fulfillment, receipt generation, recovery, and fraud prevention.</p>
+        </div>
+
+        <div id="policy-refund" class="policy-body hidden">
+          <h2>Cancellation &amp; Refund Policy</h2>
+          <p>Because our kits are instant-download digital products, completed orders cannot generally be cancelled or refunded once resource access has been granted.</p>
+          <h3>Eligible Refund Cases</h3>
+          <ul>
+            <li><strong>Duplicate payment:</strong> If you were accidentally charged twice for the same order, the duplicate charge will be refunded in full within 5–7 business days.</li>
+            <li><strong>Payment deducted without access:</strong> If money was debited and your vault did not unlock, contact us with your Payment ID — we will unlock access immediately or issue a full refund.</li>
+          </ul>
+          <p>Please report billing issues within <strong>7 days</strong> of purchase.</p>
+        </div>
+
+        <div id="policy-contact" class="policy-body hidden">
+          <h2>Contact &amp; Customer Support</h2>
+          <p>Need help with an order, payment confirmation, or accessing your kit? Reach out directly:</p>
+          <div class="receipt-card" style="margin-top: 12px;">
+            <div class="receipt-row">
+              <span class="receipt-label">Brand / Merchant</span>
+              <span id="contactBrand" class="receipt-value">CodingPlaza (@codingplaza1)</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Support Email</span>
+              <span id="contactEmail" class="receipt-value">support@codingplaza.in</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Instagram DM</span>
+              <a id="contactInsta" href="https://instagram.com/codingplaza1" target="_blank" rel="noopener noreferrer" class="receipt-value" style="color: var(--accent-emerald); text-decoration: underline;">@codingplaza1 ↗</a>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Response Window</span>
+              <span class="receipt-value">Within 24 hours</span>
+            </div>
+          </div>
+          <p style="margin-top: 14px;">Include your checkout email and Razorpay Payment ID (<code>pay_...</code>) for the fastest resolution.</p>
+        </div>
+      </div>
+
+      <footer class="card-footer">
+        <div class="footer-links">
+          <a href="/">Product Page</a>
+          <a href="/pay">Checkout</a>
+          <a href="/access">Access Vault</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="/js/policies.js" defer></script>
+</body>
+</html>

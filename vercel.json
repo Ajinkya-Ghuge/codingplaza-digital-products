@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "protected-resources/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/health", "destination": "/api/index.js" },
+    { "source": "/pay", "destination": "/api/index.js" },
+    { "source": "/access", "destination": "/api/index.js" },
+    { "source": "/recover", "destination": "/api/index.js" },
+    { "source": "/policies", "destination": "/api/index.js" },
+    { "source": "/terms", "destination": "/api/index.js" },
+    { "source": "/privacy", "destination": "/api/index.js" },
+    { "source": "/refund", "destination": "/api/index.js" },
+    { "source": "/contact", "destination": "/api/index.js" }
+  ]
+}
