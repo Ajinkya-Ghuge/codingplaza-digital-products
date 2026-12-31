@@ -19,8 +19,8 @@ const BRAND = {
   postsStat: '144+ posts',
   avatarUrl: '/assets/codingplaza-avatar.svg',
   verified: true,
-  supportEmail: process.env.SUPPORT_EMAIL || 'support@codingplaza.in',
-  legalName: process.env.MERCHANT_LEGAL_NAME || 'CodingPlaza',
+  supportEmail: process.env.SUPPORT_EMAIL || 'ajinkyabusiness95@gmail.com',
+  legalName: process.env.MERCHANT_LEGAL_NAME || 'Ajinkya Ghuge (CodingPlaza)',
 };
 
 const PRODUCT = {
