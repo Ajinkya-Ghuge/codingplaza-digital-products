@@ -753,4 +753,13 @@ if (require.main === module) {
   process.on('SIGTERM', shutdown);
 }
 
-module.exports = { createApp };
+let lazyDefaultApp = null;
+function vercelHandler(req, res) {
+  if (!lazyDefaultApp) {
+    lazyDefaultApp = createApp().app;
+  }
+  return lazyDefaultApp(req, res);
+}
+vercelHandler.createApp = createApp;
+
+module.exports = vercelHandler;
